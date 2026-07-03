@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F6EFE1">
+<title>St. Gregory Pasadena ACYO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Noto+Serif+Armenian:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#F6EFE1;
+    --parchment-deep:#EFE4CC;
+    --ink:#2A2118;
+    --ink-soft:#40392E;
+    --oxblood:#7A1F2B;
+    --oxblood-deep:#5C1620;
+    --gold:#B8912F;
+    --gold-soft:#D9BE72;
+    --indigo:#223A5E;
+    --stone:#DCD2BC;
+    --card:#FCF8EE;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;background:#F6EFE1;color-scheme:light only;}
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    color-scheme:light only;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    margin:0;
+    color:var(--ink);
+    font-weight:700;
+  }
+  .arm{
+    font-family:'Noto Serif Armenian',serif;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'Noto Serif Armenian',serif;
+    color:var(--gold);
+    letter-spacing:.04em;
+    font-size:1.05rem;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;background:var(--gold);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,239,225,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--stone);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1120px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text .en{font-family:'Fraunces',serif;font-weight:700;font-size:1.02rem;}
+  .brand-text .hy{font-family:'Noto Serif Armenian',serif;font-size:.72rem;color:var(--ink-soft);}
+  nav.links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  nav.links a{
+    text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink-soft);
+    padding:6px 2px;border-bottom:2px solid transparent;
+  }
+  nav.links a:hover{color:var(--oxblood);border-bottom-color:var(--gold);}
+  .menu-btn{display:none;background:none;border:1px solid var(--stone);border-radius:6px;padding:8px 10px;cursor:pointer;}
+  .menu-btn span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;}
+  #mobileNav{display:none;flex-direction:column;gap:2px;padding:8px 24px 18px;border-top:1px solid var(--stone);}
+  #mobileNav a{text-decoration:none;color:var(--ink);padding:10px 4px;font-weight:500;border-bottom:1px solid var(--stone);}
+  #mobileNav.open{display:flex;}
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+  }
+
+  .knot-divider{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:0;margin:0 auto;max-width:1120px;
+  }
+  .knot-divider .line{flex:1;height:1px;background:var(--stone);}
+  .knot-divider .diamonds{display:flex;gap:8px;}
+  .knot-divider .diamonds i{
+    width:9px;height:9px;transform:rotate(45deg);display:inline-block;
+  }
+  .knot-divider .diamonds i:nth-child(1){background:var(--oxblood);}
+  .knot-divider .diamonds i:nth-child(2){background:var(--gold);}
+  .knot-divider .diamonds i:nth-child(3){background:var(--indigo);}
+  .knot-divider .diamonds i:nth-child(4){background:var(--gold);}
+  .knot-divider .diamonds i:nth-child(5){background:var(--oxblood);}
+
+  .hero{padding:72px 0 56px;}
+  .hero-card{
+    background:#FFFFFF;
+    border:1px solid var(--stone);
+    border-radius:6px;
+    padding:36px 32px;
+    box-shadow:0 2px 10px rgba(42,33,24,.06);
+  }
+  .hero h1{font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.1;max-width:18ch;color:#1A140D;font-weight:900;}
+  .hero .tagline{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:700;
+    color:var(--oxblood);font-size:1.2rem;margin-top:16px;
+  }
+  .hero p.desc{margin-top:18px;max-width:60ch;color:#2A2118;font-size:1.08rem;font-weight:500;}
+  .hero .actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 22px;border-radius:3px;font-weight:600;font-size:.92rem;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-primary{background:var(--oxblood);color:var(--parchment);}
+  .btn-primary:hover{background:var(--oxblood-deep);}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-ghost:hover{border-color:var(--oxblood);color:var(--oxblood);}
+
+  .tablet{
+    margin-top:34px;background:var(--card);border:1px solid var(--stone);
+    padding:20px 24px;max-width:420px;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  }
+  .tablet .row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:.92rem;border-bottom:1px dashed var(--stone);}
+  .tablet .row:last-child{border-bottom:none;}
+  .tablet .row b{font-weight:600;}
+  .tablet .row span.label{color:var(--ink-soft);}
+
+  section{padding:64px 0;}
+  .section-head{max-width:640px;margin-bottom:38px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);}
+  .section-head .hy{font-family:'Noto Serif Armenian',serif;color:var(--ink-soft);font-size:.98rem;margin-top:6px;}
+
+  #sports-weekend{padding:0 0 8px;}
+  .feature-box{
+    background:var(--indigo);color:var(--parchment);
+    border:1px solid var(--indigo);
+    padding:40px 36px;
+    position:relative;
+    clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+  }
+  .feature-box-tag{
+    display:inline-block;background:var(--gold);color:var(--ink);
+    font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    padding:5px 12px;border-radius:20px;margin-bottom:16px;
+  }
+  .feature-box h2{color:var(--parchment);font-size:clamp(1.6rem,3vw,2.1rem);}
+  .feature-box p{margin-top:14px;max-width:68ch;color:#DCE4F0;font-size:1rem;line-height:1.6;}
+  .feature-box-meta{display:flex;gap:36px;margin-top:26px;flex-wrap:wrap;}
+  .feature-box-meta > div{display:flex;flex-direction:column;gap:4px;}
+  .feature-box-meta .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:#A9B7CE;}
+  .feature-box-meta b{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--parchment);}
+
+  #events{background:var(--parchment-deep);}
+  .division-tabs{display:flex;gap:10px;margin-bottom:22px;}
+  .division-btn{
+    flex:1;max-width:220px;
+    border:2px solid var(--stone);background:var(--card);color:var(--ink);
+    padding:14px 18px;border-radius:4px;font-family:'Fraunces',serif;font-weight:700;
+    font-size:1.02rem;cursor:pointer;text-align:left;
+  }
+  .division-btn .sub{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:.78rem;color:var(--ink-soft);margin-top:2px;}
+  .division-btn.active{background:var(--oxblood);border-color:var(--oxblood);color:var(--parchment);}
+  .division-btn.active .sub{color:#F0D9DC;}
+  @media (max-width:520px){.division-tabs{flex-direction:column;} .division-btn{max-width:none;}}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;}
+  .filter-btn{
+    border:1px solid var(--stone);background:var(--card);color:var(--ink-soft);
+    padding:8px 16px;border-radius:20px;font-size:.85rem;font-weight:600;cursor:pointer;
+  }
+  .filter-btn.active{background:var(--oxblood);color:var(--parchment);border-color:var(--oxblood);}
+  .events-list{display:flex;flex-direction:column;gap:16px;}
+  .event-card{
+    background:var(--card);border:1px solid var(--stone);
+    display:grid;grid-template-columns:104px 1fr auto;gap:22px;align-items:center;
+    padding:20px 22px;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  }
+  .event-date{
+    text-align:center;border-right:1px solid var(--stone);padding-right:20px;
+  }
+  .event-date .day{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:700;color:var(--oxblood);line-height:1;}
+  .event-date .month{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+  .event-body h3{font-size:1.12rem;font-weight:700;}
+  .event-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:.85rem;color:var(--ink-soft);}
+  .event-desc{margin-top:8px;font-size:.92rem;color:var(--ink-soft);max-width:60ch;}
+  .tag{
+    display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:.05em;padding:5px 10px;border-radius:20px;white-space:nowrap;
+  }
+  .tag-youth{background:#E4E9DE;color:#3B5C2E;}
+  .tag-service{background:#EADFCB;color:var(--indigo);}
+  .tag-faith{background:#F0DADD;color:var(--oxblood-deep);}
+  @media (max-width:700px){
+    .event-card{grid-template-columns:72px 1fr;}
+    .event-date{padding-right:14px;}
+    .event-card > div:last-child{grid-column:1 / -1;justify-self:start;}
+  }
+
+  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .about-card .letter{
+    font-family:'Noto Serif Armenian',serif;font-size:2rem;color:var(--gold);
+    border:1px solid var(--gold-soft);width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .about-card h3{font-size:1.15rem;margin-bottom:8px;}
+  .about-card p{color:var(--ink-soft);font-size:.94rem;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+
+  #discuss{background:var(--indigo);color:var(--parchment);}
+  #discuss .section-head h2{color:var(--parchment);}
+  #discuss .section-head .hy{color:#B9C4D6;}
+  #discuss .eyebrow{color:var(--gold-soft);}
+  #discuss .eyebrow::before{background:var(--gold-soft);}
+  .discuss-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;}
+  @media (max-width:860px){.discuss-grid{grid-template-columns:1fr;}}
+
+  .ask-form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);padding:24px;border-radius:4px;}
+  .ask-form label{display:block;font-size:.82rem;font-weight:600;margin:14px 0 6px;color:#D7DEEA;}
+  .ask-form label:first-child{margin-top:0;}
+  .ask-form input,.ask-form textarea{
+    width:100%;padding:11px 12px;border-radius:3px;border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.94);color:var(--ink);font-family:'Inter',sans-serif;font-size:.92rem;
+  }
+  .ask-form textarea{min-height:96px;resize:vertical;}
+  .ask-form button{
+    margin-top:18px;background:var(--gold);color:var(--ink);border:none;
+    padding:12px 22px;border-radius:3px;font-weight:700;cursor:pointer;font-size:.9rem;
+  }
+  .ask-form button:hover{background:var(--gold-soft);}
+  .ask-status{margin-top:10px;font-size:.82rem;color:#D7DEEA;min-height:1.2em;}
+
+  .posts{display:flex;flex-direction:column;gap:14px;max-height:520px;overflow-y:auto;padding-right:4px;}
+  .post-card{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    padding:16px 18px;border-radius:4px;
+  }
+  .post-card .who{display:flex;justify-content:space-between;font-size:.82rem;color:var(--gold-soft);font-weight:600;margin-bottom:6px;}
+  .post-card .when{color:#9FAEC4;font-weight:400;}
+  .post-card p{margin:0;font-size:.94rem;color:#EDEFF3;}
+  .empty-note{color:#B9C4D6;font-size:.9rem;font-style:italic;}
+
+  footer{background:var(--ink);color:#DCD2BC;padding:48px 0 28px;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;}
+  footer h4{font-family:'Fraunces',serif;color:var(--parchment);font-size:1.02rem;margin-bottom:12px;}
+  footer p, footer a{font-size:.88rem;color:#B9AF9A;line-height:1.7;}
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--gold-soft);}
+  .foot-bottom{
+    margin-top:40px;padding-top:20px;border-top:1px solid rgba(220,210,188,.15);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.78rem;color:#8A806E;
+  }
+  @media (max-width:700px){.foot-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <span class="brand-text">
+        <span class="en">St. Gregory Pasadena ACYO</span>
+        <span class="hy" style="font-family:'Inter',sans-serif;font-size:.72rem;color:var(--ink-soft);">Armenian Church Youth Organization</span>
+      </span>
+    </a>
+    <ul class="links">
+      <li><a href="#events">Upcoming Events</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#discuss">Discussion</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div id="mobileNav">
+    <a href="#events">Upcoming Events</a>
+    <a href="#about">About</a>
+    <a href="#discuss">Discussion</a>
+    <a href="#visit">Visit</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <h1>St. Gregory Pasadena ACYO</h1>
+        <div class="tagline">The Armenian Church Youth Organization of St. Gregory Parish.</div>
+        <p class="desc">ACYO brings together Armenian teens and young adults for fellowship, faith, sports, and service. This is where our chapter shares meetings, events, and open conversation.</p>
+        <div class="actions">
+          <a href="#events" class="btn btn-primary">See ACYO events</a>
+          <a href="#discuss" class="btn btn-ghost">Ask a question</a>
+        </div>
+        <div class="tablet">
+          <div class="row"><span class="label">Chapter meets</span><b>Every other Friday</b></div>
+          <div class="row"><span class="label">Open to</span><b>Ages 13–30</b></div>
+          <div class="row"><span class="label">Parish</span><b>St. Gregory Armenian Church, Pasadena</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="knot-divider wrap"><div class="line"></div><div class="diamonds"><i></i><i></i><i></i><i></i><i></i></div><div class="line"></div></div>
+
+  <section id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow arm">Օրացույց</div>
+        <h2>Upcoming ACYO events</h2>
+        <div class="hy">Game nights, sports, service, and fellowship — open to all ACYO members.</div>
+      </div>
+      <div class="division-tabs" id="divisionTabs"></div>
+      <div class="filters" id="filters"></div>
+      <div class="events-list" id="eventsList"></div>
+    </div>
+  </section>
+
+  <div class="knot-divider wrap"><div class="line"></div><div class="diamonds"><i></i><i></i><i></i><i></i><i></i></div><div class="line"></div></div>
+
+  <section id="sports-weekend">
+    <div class="wrap">
+      <div class="feature-box">
+        <div class="feature-box-tag">Every Year</div>
+        <h2>Sports Weekend</h2>
+        <p>Sports Weekend is the Western Diocese's annual ACYO sports tournament, where Armenian church chapters from across the region come together to compete in basketball, volleyball, and other sports. It's a weekend of team spirit, new friendships, and pride in representing St. Gregory Pasadena alongside our fellow parishes.</p>
+        <div class="feature-box-meta">
+          <div><span class="label">Who</span><b>ACYO chapters, Western Diocese</b></div>
+          <div><span class="label">Sports</span><b>Basketball, volleyball, and more</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="knot-divider wrap"><div class="line"></div><div class="diamonds"><i></i><i></i><i></i><i></i><i></i></div><div class="line"></div></div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow arm">Մեր Կազմակերպությունը</div>
+        <h2>About ACYO</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="letter">Ա</div>
+          <h3>Our Mission</h3>
+          <p>ACYO brings Armenian youth together to grow in faith, build lasting friendships, and stay connected to our heritage — through fun, fellowship, and service.</p>
+        </div>
+        <div class="about-card">
+          <div class="letter">Բ</div>
+          <h3>What We Do</h3>
+          <p>Game nights, sports leagues, retreats, community service, and cultural events — all planned by and for our chapter members.</p>
+        </div>
+        <div class="about-card">
+          <div class="letter">Գ</div>
+          <h3>Get Involved</h3>
+          <p>Open to teens and young adults ages 13–30. Stop by a meeting, come to an event, or post a question below to get connected.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="knot-divider wrap"><div class="line"></div><div class="diamonds"><i></i><i></i><i></i><i></i><i></i></div><div class="line"></div></div>
+
+  <section id="discuss">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow arm">Հարցեր և Խորհրդակցություններ</div>
+        <h2>The ACYO chat</h2>
+        <div class="hy">Open to anyone — drop a question, a thought, or say hi.</div>
+      </div>
+      <div class="discuss-grid">
+        <form class="ask-form" id="askForm">
+          <label for="askName">Your name</label>
+          <input id="askName" type="text" placeholder="e.g. Ani K." required maxlength="60">
+          <label for="askMsg">What's up?</label>
+          <textarea id="askMsg" placeholder="Ask something, share a thought, say hi…" required maxlength="600"></textarea>
+          <button type="submit">Send it</button>
+          <div class="ask-status" id="askStatus"></div>
+        </form>
+        <div>
+          <div class="posts" id="posts">
+            <p class="empty-note">Loading chat…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="visit">
+  <div class="wrap foot-grid">
+    <div>
+      <h4>St. Gregory Pasadena ACYO</h4>
+      <p>The Armenian Church Youth Organization chapter of St. Gregory Armenian Apostolic Church.</p>
+    </div>
+    <div>
+      <h4>ACYO Meetings</h4>
+      <p>Every other Friday<br>Youth Center</p>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <p><a href="https://www.stgpas.com" target="_blank" rel="noopener">stgpas.com</a><br><a href="https://www.facebook.com/St.GregoryPasadena/" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>Parish: St. Gregory Armenian Apostolic Church, 2215 E. Colorado Blvd, Pasadena, CA 91107 · (626) 449-1523</span>
+    <span>Sample site — edit event details to match the chapter calendar.</span>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const mobileNav = document.getElementById("mobileNav");
+menuBtn.addEventListener("click", () => mobileNav.classList.toggle("open"));
+mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileNav.classList.remove("open")));
+
+const JUNIOR_EVENTS = [
+  {day:"05", month:"JUL", title:"Junior Sunday Fellowship", time:"11:15 AM", place:"Parish Hall", tag:"youth", desc:"Coffee, snacks, and conversation right after Divine Liturgy — all Juniors welcome."},
+  {day:"10", month:"JUL", title:"Junior Chapter Meeting", time:"6:00 PM", place:"Youth Center", tag:"youth", desc:"Biweekly meeting for Juniors — games, planning, and hangout time."},
+  {day:"18", month:"JUL", title:"Junior Sports Night", time:"5:00 PM", place:"Parish Gym", tag:"youth", desc:"Basketball and volleyball for Junior members, all skill levels welcome."},
+  {day:"24", month:"JUL", title:"Junior Chapter Meeting", time:"6:00 PM", place:"Youth Center", tag:"youth", desc:"Biweekly meeting for Juniors — games, planning, and hangout time."},
+  {day:"26", month:"JUL", title:"Junior Service Day", time:"9:00 AM", place:"Pasadena Community Garden", tag:"service", desc:"A supervised morning of volunteering, followed by lunch together."},
+  {day:"08", month:"AUG", title:"Junior Bible Study", time:"6:00 PM", place:"Youth Center", tag:"faith", desc:"A relaxed, discussion-based look at scripture for Junior members."},
+  {day:"15", month:"AUG", title:"Junior Retreat", time:"All day", place:"Camp Site, TBD", tag:"faith", desc:"A day of faith, reflection, and friendship for Junior ACYO members."}
+];
+const SENIOR_EVENTS = [
+  {day:"05", month:"JUL", title:"ACYO Sunday Fellowship", time:"11:15 AM", place:"Parish Hall", tag:"youth", desc:"Coffee and conversation right after Divine Liturgy — all Senior members welcome."},
+  {day:"18", month:"JUL", title:"ACYO Sports Night", time:"6:00 PM", place:"Parish Gym", tag:"youth", desc:"Basketball and volleyball, open to all skill levels."},
+  {day:"10", month:"JUL", title:"Chapter Meeting", time:"7:00 PM", place:"Youth Center", tag:"youth", desc:"Biweekly chapter meeting — bring your event ideas."},
+  {day:"24", month:"JUL", title:"Chapter Meeting", time:"7:00 PM", place:"Youth Center", tag:"youth", desc:"Biweekly chapter meeting — bring your event ideas."},
+  {day:"26", month:"JUL", title:"Community Service Day", time:"9:00 AM", place:"Pasadena Community Garden", tag:"service", desc:"Volunteer morning with the chapter, followed by lunch together."},
+  {day:"01", month:"AUG", title:"Game Night", time:"6:00 PM", place:"Youth Center", tag:"youth", desc:"Board games, pizza, and fellowship for young adults."},
+  {day:"09", month:"AUG", title:"ACYO Sunday Fellowship", time:"11:15 AM", place:"Parish Hall", tag:"youth", desc:"Coffee and conversation right after Divine Liturgy — all Senior members welcome."},
+  {day:"15", month:"AUG", title:"Summer Retreat", time:"All day", place:"Camp Site, TBD", tag:"faith", desc:"A weekend of faith, reflection, and friendship for Senior ACYO members."}
+];
+const DIVISIONS = {
+  juniors: {label:"Juniors", sub:"Ages 12–17", events: JUNIOR_EVENTS},
+  seniors: {label:"Seniors", sub:"Ages 18–30", events: SENIOR_EVENTS}
+};
+let activeDivision = "juniors";
+const tagLabel = {youth:"Youth", service:"Service", faith:"Faith"};
+
+const divisionTabsEl = document.getElementById("divisionTabs");
+const filtersEl = document.getElementById("filters");
+const listEl = document.getElementById("eventsList");
+const cats = ["all","youth","service","faith"];
+let activeCat = "all";
+
+function renderDivisionTabs(){
+  divisionTabsEl.innerHTML = "";
+  Object.keys(DIVISIONS).forEach(key => {
+    const d = DIVISIONS[key];
+    const btn = document.createElement("button");
+    btn.className = "division-btn" + (key===activeDivision ? " active" : "");
+    btn.innerHTML = d.label + '<span class="sub">' + d.sub + '</span>';
+    btn.addEventListener("click", () => { activeDivision = key; renderDivisionTabs(); renderEvents(); });
+    divisionTabsEl.appendChild(btn);
+  });
+}
+
+function renderFilters(){
+  filtersEl.innerHTML = "";
+  cats.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn" + (cat===activeCat ? " active" : "");
+    btn.textContent = cat==="all" ? "All events" : tagLabel[cat];
+    btn.addEventListener("click", () => { activeCat = cat; renderFilters(); renderEvents(); });
+    filtersEl.appendChild(btn);
+  });
+}
+
+function renderEvents(){
+  listEl.innerHTML = "";
+  const source = DIVISIONS[activeDivision].events;
+  const items = source.filter(e => activeCat==="all" || e.tag===activeCat);
+  if(items.length===0){
+    listEl.innerHTML = '<p class="empty-note">No events in this category right now.</p>';
+    return;
+  }
+  items.forEach(e => {
+    const card = document.createElement("div");
+    card.className = "event-card";
+    card.innerHTML = `
+      <div class="event-date"><div class="day">${e.day}</div><div class="month">${e.month}</div></div>
+      <div class="event-body">
+        <h3>${e.title}</h3>
+        <div class="event-meta"><span>🕘 ${e.time}</span><span>📍 ${e.place}</span></div>
+        <div class="event-desc">${e.desc}</div>
+      </div>
+      <div><span class="tag tag-${e.tag}">${tagLabel[e.tag]}</span></div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+renderDivisionTabs();
+renderFilters();
+renderEvents();
+
+const postsEl = document.getElementById("posts");
+const askForm = document.getElementById("askForm");
+const askStatus = document.getElementById("askStatus");
+const STORAGE_KEY = "stgregory-acyo-chat-posts";
+
+function escapeHtml(str){
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+function timeAgo(iso){
+  const diff = Date.now() - new Date(iso).getTime();
+  const mins = Math.floor(diff/60000);
+  if(mins < 1) return "just now";
+  if(mins < 60) return mins + "m ago";
+  const hrs = Math.floor(mins/60);
+  if(hrs < 24) return hrs + "h ago";
+  const days = Math.floor(hrs/24);
+  return days + "d ago";
+}
+
+function renderPosts(posts){
+  if(!posts || posts.length===0){
+    postsEl.innerHTML = '<p class="empty-note">Nothing here yet — be the first to say something.</p>';
+    return;
+  }
+  postsEl.innerHTML = posts.map(p => `
+    <div class="post-card">
+      <div class="who"><span>${escapeHtml(p.name)}</span><span class="when">${timeAgo(p.createdAt)}</span></div>
+      <p>${escapeHtml(p.message)}</p>
+    </div>
+  `).join("");
+}
+
+function loadPosts(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }catch(err){
+    return [];
+  }
+}
+
+let currentPosts = loadPosts();
+renderPosts(currentPosts);
+
+askForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("askName").value.trim();
+  const message = document.getElementById("askMsg").value.trim();
+  if(!name || !message) return;
+
+  const newPost = {
+    id: Date.now() + "-" + Math.random().toString(36).slice(2,8),
+    name, message,
+    createdAt: new Date().toISOString()
+  };
+
+  try{
+    currentPosts = [newPost, ...currentPosts];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentPosts));
+    renderPosts(currentPosts);
+    askForm.reset();
+    askStatus.textContent = "Sent!";
+    setTimeout(() => askStatus.textContent = "", 3000);
+  }catch(err){
+    askStatus.textContent = "Couldn't save right now — please try again.";
+    currentPosts = currentPosts.filter(p => p.id !== newPost.id);
+  }
+});
+</script>
+</body>
+</html>
